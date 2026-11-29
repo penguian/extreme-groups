@@ -41,7 +41,7 @@ Running `bash scripts/reproduce_all_outputs.sh <OUTDIR>` from the repository roo
 | `scripts/classify_extreme_3_max_class.g` | GAP+ANUPQ | $3^3$ ($2$ extreme), $3^5$ ($3$ of $6$), $3^7$ ($0$ of $6$; $[P_1,P_4]=1$) | `classify_extreme_3_max_class.log` |
 | `scripts/classify_extreme_5_5_to_5_9.g` | GAP+ANUPQ | Full $p=5$ spine ($5^3..5^9$: $2$, $1$ cap, $24$, $0$ of $141$) | `classify_extreme_5_5_to_5_9.log` |
 | `scripts/classify_extreme_7_7_and_7_9.g` | GAP+ANUPQ | $35$ of $154$ at $7^7$; $3{,}677$ of $3{,}677$ `VerifyExtremeTower` checks at $7^9$ | `classify_extreme_7_7_and_7_9.log` |
-| `scripts/verify_extreme_7_9.g` | GAP+ANUPQ | Certificate for $\rho=2$ group at $7^9$ (order-$7^7$ descendant $15$ of $g_6$ below `KLGpc(7,5)`) | `verify_extreme_7_9.log` |
+| `scripts/verify_extreme_7_9.g` | GAP+ANUPQ | Certificate for $\rho=2$ group at $7^9$ (order-$7^7$ descendant $15$ of `g6` below `KLGpc(7,5)`) | `verify_extreme_7_9.log` |
 | `scripts/check_capable_extreme_7_9.g` | GAP+ANUPQ | $0$ of $20$ capable $7^9$ groups in $\mathcal{B}_4$ are extreme | `check_capable_extreme_7_9.log` |
 | `scripts/count_max_class_totals.g` | GAP+ANUPQ | Total maximal-class counts ($p=5$ up to $5^7$: $99$; $p=7$ up to $7^8$: $1{,}988$) | `count_max_class_totals_p5.log`, `count_max_class_totals_p7.log` |
 | `scripts/branch_depth_extreme.g` | GAP+ANUPQ | Branch $\mathcal{B}_4$ census and depth audit for $p=3,5,7$ | `branch_depth_extreme.log` |
@@ -123,13 +123,14 @@ Combining this certificate with the symbolic general-$(j,k)$ rational reductions
 ### ANUPQ Descendant Index Concordance
 
 - Capability predicate: On all coclass-1 chains computed for $p \in \{3, 5, 7\}$, capability in ANUPQ's `CapableDescendants` sense ($p$-class $c+1$) coincides with capability in $\mathcal{T}(p)$.
+- Coclass-1 mainline notation: The accompanying paper writes $M_r$ for the unique capable mainline group of order $p^r$ in $\mathcal{T}(p)$ (avoiding a clash with the tilted stabilizer $S_k$), whereas `scripts/branch_depth_extreme.g` and `scripts/check_capable_extreme_7_9.g` (and the deposited `branch_depth_extreme.log`) follow Dietrich (2010) and write `S4`, `S5` / `mainline S_5`.
 - Order $5^7$ descendants of $E_5$: The unique capable extreme class at $5^7$ is ANUPQ descendant index `d7[60]`, which has $33$ immediate maximal-class descendants at order $5^8$ (all terminal).
 - Nine canonical Type-I-only extreme presentations at $5^7$: Of the $24$ extreme classes at order $5^7$, $15$ admit Type IV presentations ($\delta \equiv 0 \pmod{5}$) while $9$ contain only Type I presentations ($\delta = \alpha_2 + \alpha_6 \not\equiv 0 \pmod{5}$). In `scripts/verify_auxiliary_assertions.g`, the 9 canonical representatives are:
   - `(0, 1, 2, 4, r, 0)` for $r \in \{0, 2, 3\}$
   - `(0, 2, 3, 3, r, 2)` for $r \in \{0, 1, 2\}$
   - `(0, 3, 4, 2, r, 4)` for $r \in \{0, 1, 2\}$
   all satisfying $\delta \not\equiv 0 \pmod{5}$ and unique tilt $k_0 = 3 \pmod{5}$.
-- Order $7^7$ children of the unique capable order-$7^6$ parent $g_6$: In `scripts/classify_extreme_7_7_and_7_9.g`, the capable ANUPQ child indices below $g_6$ partition by sector $\rho \equiv \mu_3 \pmod{7}$ as follows:
+- Order $7^7$ children of the unique capable order-$7^6$ parent `g6`: In `scripts/classify_extreme_7_7_and_7_9.g`, the capable ANUPQ child indices below `g6` partition by sector $\rho \equiv \mu_3 \pmod{7}$ as follows:
   - $\rho = 0$ ($70$ total, $0$ extreme): capable children `d7[15, 29, 57]` ($770$ total / $19$ capable at $7^8$)
   - $\rho = 1$ ($14$ total, $0$ extreme): capable child `d7[1]` ($63$ total / $2$ capable at $7^8$)
   - $\rho = 2$ ($14$ total, $7$ extreme): capable child `d7[141]` ($63$ total / $2$ capable at $7^8$; $66 + 343 = 409$ extreme at $7^9$)

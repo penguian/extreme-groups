@@ -4,6 +4,10 @@ This repository contains the deterministic finite-group computations (GAP 4 and 
 
 > Computational verification and classification datasets: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24083344.svg)](https://doi.org/10.5281/zenodo.24083344)
 
+## Documentation
+
+- [Verification Suite, Lean 4 Mapping, and Implementation Concordance (`docs/VERIFICATION.md`)](docs/VERIFICATION.md): full 22-script to 23-output Zenodo dataset catalogue, complete 43-theorem Lean 4 to GAP/ANUPQ/SymPy verification map, result-by-result provenance audit, and GAP/ANUPQ conventions (including ANUPQ child-index concordance and the 9 Type-I-only canonical $5^7$ tuples).
+
 ---
 
 ## Prerequisites
@@ -14,7 +18,7 @@ This repository contains the deterministic finite-group computations (GAP 4 and 
   - **SmallGroups** (`smallgrp`, used for small-order cross-checks)
   - *Debian/Ubuntu:* `sudo apt install gap gap-anupq gap-autpgrp gap-smallgrp` (or compile `pkg/anupq*` via `./configure && make` in a full GAP installation)
 - **Python**: Version 3.8+ with **SymPy** (`sudo apt install python3-sympy` or `pip install sympy`)
-- **Lean 4**: Version 4.35.0 or newer via [elan](https://github.com/leanprover/elan) (`elan toolchain install leanprover/lean4:v4.35.0`; no `lake` project or `Mathlib` download is required)
+- **Lean 4**: Version 4.36.0 or newer via [elan](https://github.com/leanprover/elan) (`elan toolchain install leanprover/lean4:v4.36.0`; no `lake` project or `Mathlib` download is required)
 
 Quick prerequisite check (run from the **root directory** of this repository):
 ```bash

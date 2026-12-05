@@ -2,8 +2,8 @@
 
 This document collects the script-level verification catalogue, the complete Lean 4 to GAP/ANUPQ and SymPy theorem mapping, the result-by-result provenance audit, and the GAP/ANUPQ implementation conventions accompanying this repository.
 
-> Computational verification and classification datasets (v2.1, 23 deterministic files):
-> [doi:10.5281/zenodo.24520708](https://doi.org/10.5281/zenodo.24520708) (concept DOI: [doi:10.5281/zenodo.24083344](https://doi.org/10.5281/zenodo.24083344))
+> Computational verification and classification datasets (v2.2, 23 deterministic files):
+> [doi:10.5281/zenodo.24856909](https://doi.org/10.5281/zenodo.24856909) (concept DOI: [doi:10.5281/zenodo.24083344](https://doi.org/10.5281/zenodo.24083344))
 
 ---
 
@@ -20,7 +20,7 @@ All scripts are executed from the root of the repository (`extreme-groups/`), wh
   - `lib/timings_lib.g` — optional runtime reporting (`--timings` / `SHOW_TIMINGS`)
 - `scripts/`: the verification drivers listed below, the parameterized $5^7$ slice worker `scripts/exhaustive_5_7/run_slice.g`, and the top-level driver `scripts/reproduce_all_outputs.sh`.
 
-Running `bash scripts/reproduce_all_outputs.sh <OUTDIR>` from the repository root regenerates all 23 deterministic dataset files deposited on Zenodo (v2.1):
+Running `bash scripts/reproduce_all_outputs.sh <OUTDIR>` from the repository root regenerates all 23 deterministic dataset files deposited on Zenodo (v2.2):
 
 - Summary tables (4 `.txt` files): `all.txt`, `iso_classes.txt`, `iso_class_invariants.txt`, and `iso_summary.txt`
 - Execution logs (19 `.log` files): `count_max_class_totals_p5.log`, `count_max_class_totals_p7.log`, and one `.log` file per each of the other 17 non-tabular verification scripts (`verify_extreme_groups_lean.log` for Lean 4, and `<script_stem>.log` for each GAP/Python script)

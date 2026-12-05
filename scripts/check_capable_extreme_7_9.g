@@ -9,11 +9,11 @@ Read("lib/timings_lib.g");
 RequirePackage("anupq");
 
 RunCheckCapableExtreme79 := function()
-  local Cap, G3, S4, c5, G75, g6, c7, ext7Count, c8, c9, ext9Count;
+  local Cap, G3, M4, c5, G75, g6, c7, ext7Count, c8, c9, ext9Count;
   Cap := G -> PqDescendants(G : StepSize := 1, CapableDescendants);
   G3 := ExtraspecialGroup(343, 7);
-  S4 := Cap(G3)[1];
-  c5 := Cap(S4);
+  M4 := Cap(G3)[1];
+  c5 := Cap(M4);
   G75 := Filtered(c5, H -> not P1Abelian(H))[1];
   g6 := Cap(G75)[1];
   c7 := Cap(g6);

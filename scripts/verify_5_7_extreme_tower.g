@@ -53,7 +53,7 @@ RunVerify57ExtremeTower := function()
     # Normalizer-core tower and two-point intersection rigidity.
     ok := ok and VerifyExtremeTower(G, S, p);
     tower := NormalizerCoreTower(G, S);
-    ok := ok and ExtremeLayerSieveF(G, tower) = targetF;
+    ok := ok and ExtremeLayerPartitionF(G, tower) = targetF;
 
     # Central and penultimate-core structure: K_0 = Z(G) x H_1 = gamma_5(G).
     K0 := Core(G, tower.desc[n]);

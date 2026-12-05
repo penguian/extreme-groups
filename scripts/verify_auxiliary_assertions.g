@@ -1,7 +1,7 @@
 # verify_auxiliary_assertions.g
 # Deterministic GAP + ANUPQ verification script checking structural examples,
 # subgroup lattice counts, minimal faithful degrees, non-extreme presentation types,
-# Type-I-only tuples, sector mu_3 = 6*lambda (d7[85]), and modular Witt basis rescaling.
+# Type-I-only tuples, family mu_3 = 6*lambda (d7[85]), and modular Witt basis rescaling.
 #
 # Usage (from repository root):
 #   gap -q scripts/verify_auxiliary_assertions.g
@@ -218,7 +218,7 @@ CheckOrder57NonExtremeTypesAndTable := function()
       Error("AutomorphismGroup mismatch on a3=", a3);
     fi;
   od;
-  Print("Direct AutomorphismGroup cross-check on 5 sector reps: PASS\n");
+  Print("Direct AutomorphismGroup cross-check on 5 family reps: PASS\n");
 
   nine := [
     [0,1,2,4,0,0], [0,1,2,4,2,0], [0,1,2,4,3,0],
@@ -242,8 +242,8 @@ CheckOrder57NonExtremeTypesAndTable := function()
   fi;
 end;
 
-# Check 5: Order-7^9 sector mu_3 = 6*lambda (d7[85]): 409 non-extreme descendants with [P_1, P_6] = 1.
-CheckOrder79SectorMu3Eq6 := function()
+# Check 5: Order-7^9 family mu_3 = 6*lambda (d7[85]): 409 non-extreme descendants with [P_1, P_6] = 1.
+CheckOrder79FamilyMu3Eq6 := function()
   local G73, d74, d75, d76, d77, g85, x85, mu3_85, cap8_85, d9_85, allP1P6Triv;
   G73 := ExtraspecialGroup(7^3, 7);
   d74 := Filtered(PqDescendants(G73 : StepSize := 1, CapableDescendants), g -> NilpotencyClassOfGroup(g) = 3);
@@ -307,8 +307,8 @@ RunVerifyAuxiliaryAssertions := function()
   Print("\n=== CHECK 4: Order-5^7 Non-Extreme Types II/III, Class Invariants, and Nine Type-I-Only Tuples ===\n");
   CheckOrder57NonExtremeTypesAndTable();
 
-  Print("\n=== CHECK 5: Order-7^9 Sector mu_3 = 6*lambda (d7[85]) 409 Non-Extreme Descendants ===\n");
-  CheckOrder79SectorMu3Eq6();
+  Print("\n=== CHECK 5: Order-7^9 Family mu_3 = 6*lambda (d7[85]) 409 Non-Extreme Descendants ===\n");
+  CheckOrder79FamilyMu3Eq6();
 
   Print("\n=== CHECK 6: GAP SimpleLieAlgebra(\"W\", [1], GF(p)) Divided-Power Witt Basis ===\n");
   for p in [7, 11] do

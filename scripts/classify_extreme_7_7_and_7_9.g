@@ -7,7 +7,7 @@ Read("lib/timings_lib.g");
 RequirePackage("anupq");
 
 # Given the polycyclic generating sequence x = Pcgs(G9) of a maximal-class group G9
-# of order 7^9 in one of the surviving sectors (where c_{6,2} - c_{6,3} - mu_3 * c_{7,2} <> 0 mod 7),
+# of order 7^9 in one of the surviving families (where c_{6,2} - c_{6,3} - mu_3 * c_{7,2} <> 0 mod 7),
 # return the unique parameter k_0 in {0..6} for which
 #   (c_{6,2} - c_{6,3} - mu_3 * c_{7,2}) * k_0 === c_{6,2} * alpha_6 + beta + alpha_2 * c_{7,2} (mod 7),
 # ensuring that S = <x_4, x_2 * x_3^{k_0}> has order 7^4 = 2401.
@@ -106,7 +106,7 @@ RunClassifyExtreme7 := function()
   od;
 
   # Among the 5 capable extreme groups at 7^7 ([85, 99, 113, 127, 141], mu_3 in {6,5,4,3,2}):
-  # - d7[99] (mu_3 = 5 === -2 mod 7) has |cap8| = 0 (weight-9 Jacobi pole 2*lambda + mu_3 = 0);
+  # - d7[99] (mu_3 = 5 === -2 mod 7) has |cap8| = 0 (weight-9 Jacobi obstruction 2*lambda + mu_3 = 0);
   # - d7[85] (mu_3 = 6 === -1 mod 7) has c_{7,2} = 0 at 7^9 (centralizer obstruction);
   # leaving the 3 surviving branches [113, 127, 141] (mu_3 in {4, 3, 2} mod 7).
   surviving_cap7 := Filtered(Intersection(ext7, cap7_indices),

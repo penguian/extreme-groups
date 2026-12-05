@@ -67,10 +67,10 @@ extreme-groups/
     ├── verify_auxiliary_assertions.g            # Affine groups, E_5 lattice, mu(E_5), H_2 intersections, d7[85], Witt basis
     ├── verify_e5_stabilizers.g                  # 125 candidate stabilizers T(k,j,b) of E_5 (5 classes, f=521)
     ├── verify_e5_substitution.g                 # Isomorphism between E_5 ~= G(5,5) and substitution group mod x^7
-    ├── verify_extreme_7_9.g                     # Independent certificate for order-7^9 extreme group (rho=2 sector)
+    ├── verify_extreme_7_9.g                     # Independent certificate for order-7^9 extreme group (rho=2 family)
     ├── verify_extreme_groups.lean               # Zero-dependency Lean 4 formalization (43 theorems) & #print axioms audit
-    ├── verify_jacobi_witt_factorizations.py     # SymPy verification of Vergne-Jacobi, Witt poles, and F_p cutoffs
-    └── verify_witt_pole_anupq.g                 # G(11,m) extremality (m=3..11) and Witt pole checks for p=5..13
+    ├── verify_jacobi_witt_factorizations.py     # SymPy verification of Vergne-Jacobi, mod-p obstructions, and F_p cutoffs
+    └── verify_mod_p_obstruction_anupq.g       # G(11,m) extremality (m=3..11) and mod-p obstruction checks for p=5..13
 ```
 
 ---
@@ -139,14 +139,14 @@ SHOW_TIMINGS=1 gap -q scripts/classify_extreme_5_5_to_5_9.g
   SLICE_REM=0 gap -q scripts/exhaustive_5_7/run_slice.g
   ```
 
-### 3. Branch $\mathcal{B}_4$, Witt Pole Checks, Auxiliary Checks, SymPy, and Lean 4
+### 3. Branch $\mathcal{B}_4$, Mod-$p$ Obstruction Checks, Auxiliary Checks, SymPy, and Lean 4
 
 ```bash
 echo 'P_TO_RUN := 5; Read("scripts/count_max_class_totals.g");' | gap -q
 echo 'P_TO_RUN := 7; Read("scripts/count_max_class_totals.g");' | gap -q
 gap -q scripts/branch_depth_extreme.g
 gap -q scripts/check_capable_extreme_7_9.g
-gap -q scripts/verify_witt_pole_anupq.g
+gap -q scripts/verify_mod_p_obstruction_anupq.g
 gap -q scripts/verify_auxiliary_assertions.g
 python3 scripts/verify_jacobi_witt_factorizations.py
 lean scripts/verify_extreme_groups.lean
@@ -154,10 +154,10 @@ lean scripts/verify_extreme_groups.lean
 
 - `count_max_class_totals.g`: builds all maximal-class groups of order $p^n$ from all maximal-class parents and checks totals against published values (Blackburn 1958; Newman 1990; O'Brien--Vaughan-Lee 2005; Lee--Vaughan-Lee 2024: 99 at $5^7$ and 1,988 at $7^8$).
 - `branch_depth_extreme.g` and `check_capable_extreme_7_9.g`: audit branch $\mathcal{B}_4$ counts across $p = 3, 5, 7$ and confirm 0 of the 20 capable groups at $7^9$ are extreme.
-- `verify_witt_pole_anupq.g`: verifies extremality of $G(11, m)$ for odd $3 \le m \le 11$, and uses weighted `Pq` presentations to verify immediate maximal-class descendant counts of $G(p, p)$ for $p \in \{5, 7, 11, 13\}$ (`18` / `1` capable at $5^6$; `472` / `0` capable at $7^8$; `0` capable at $11^{12}$ and $13^{14}$).
-- `verify_auxiliary_assertions.g`: checks affine chain-ring groups over $\mathbb{Z}/p^n\mathbb{Z}$ and $\mathbb{F}_p[y]/(y^n)$, the subgroup lattice and minimal faithful degree $\mu(E_5) = 125$ of $E_5$, conjugate intersection sizes of $H_2$, non-extreme Type II/III counts, the nine Type-I-only extreme tuples, the 409 non-extreme $7^9$ descendants in sector $\mu_3 = 6\lambda$, and GAP's divided-power Witt basis rescaling.
+- `verify_mod_p_obstruction_anupq.g`: verifies extremality of $G(11, m)$ for odd $3 \le m \le 11$, and uses weighted `Pq` presentations to verify immediate maximal-class descendant counts of $G(p, p)$ for $p \in \{5, 7, 11, 13\}$ (`18` / `1` capable at $5^6$; `472` / `0` capable at $7^8$; `0` capable at $11^{12}$ and $13^{14}$).
+- `verify_auxiliary_assertions.g`: checks affine chain-ring groups over $\mathbb{Z}/p^n\mathbb{Z}$ and $\mathbb{F}_p[y]/(y^n)$, the subgroup lattice and minimal faithful degree $\mu(E_5) = 125$ of $E_5$, conjugate intersection sizes of $H_2$, non-extreme Type II/III counts, the nine Type-I-only extreme tuples, the 409 non-extreme $7^9$ descendants in family $\mu_3 = 6\lambda$, and GAP's divided-power Witt basis rescaling.
 - `verify_jacobi_witt_factorizations.py`: symbolically verifies the derivation recurrence, weight-9/11/12 Vergne-Jacobi factorizations, degree-0 triangular recurrence, positive Witt structure constants and $p$-adic valuations, and direct modulo-$p$ elimination at $m = p + 2, p + 4$ ($p \le 47$).
-- `verify_extreme_groups.lean`: machine-checks 43 standalone formal theorems in Lean 4 covering the disjoint-layer sieve sum, positive Witt identities and top-weight residue factorization, graded Lie recurrences and Vergne-Jacobi Nullstellensatz certificates, order-$p^{p+4}$ cutoffs ($p = 5, 7$), order-$5^7$ stabilizer criteria, and order-$7^9$ sector congruences, together with `#print axioms` checks.
+- `verify_extreme_groups.lean`: machine-checks 43 standalone formal theorems in Lean 4 covering the disjoint conjugate-layer partition sum, positive Witt identities and top-weight mod-$p$ obstruction factorization, graded Lie recurrences and Vergne-Jacobi Nullstellensatz certificates, order-$p^{p+4}$ cutoffs ($p = 5, 7$), order-$5^7$ stabilizer criteria, and order-$7^9$ family congruences, together with `#print axioms` checks.
 
 ---
 

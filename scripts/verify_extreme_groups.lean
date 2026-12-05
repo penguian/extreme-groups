@@ -14,10 +14,10 @@
 
 namespace ExtremeGroups
 
-section SieveAndTower
+section LayerPartitionAndTower
 
 /-!
-## 1. Extreme Group Definition, Block Sizes, and Disjoint-Layer Sieve
+## 1. Extreme Group Definition, Block Sizes, and Disjoint Conjugate-Layer Partition
 
 For an extreme p-group G of order p^(2n+1) with normalizer-core chains
 1 = H_0 < H_1 < ... < H_n = S and G = G_0 > G_1 > ... > G_n > G_{n+1} = S,
@@ -58,7 +58,7 @@ theorem pow_odd_succ (p : Int) (n : Nat) :
   have h : 2 * (n + 1) + 1 = (2 * n + 1) + 2 := by omega
   rw [h, Int.pow_add]
 
-/-- Universal disjoint-layer sieve extremality identity:
+/-- Universal disjoint conjugate-layer partition extremality identity:
     for all `p : Int` and `n : Nat`, `(p + 1) * extremeLayerSum p n = p ^ (2 * n + 1) + 1`. -/
 theorem extremeLayerSum_identity (p : Int) (n : Nat) :
     (p + 1) * extremeLayerSum p n = p ^ (2 * n + 1) + 1 := by
@@ -172,8 +172,8 @@ theorem layer_deficit_term_nonneg_and_zero_iff {p : Int} (hp : 2 ≤ p)
     · intro rfl
       simp
 
-/-- Concrete sieve evaluations at `p = 5`, `p = 7`, and `p = 11`. -/
-theorem concrete_sieve_counts :
+/-- Concrete conjugate-layer partition evaluations at `p = 5`, `p = 7`, and `p = 11`. -/
+theorem concrete_layer_partition_counts :
     extremeLayerSum 5 2 = 521 ∧
     extremeLayerSum 5 3 = 13021 ∧
     5 ^ 7 - extremeLayerSum 5 3 = 65104 ∧
@@ -189,7 +189,7 @@ theorem concrete_sieve_counts :
     extremeLayerSum 11 5 = 23775972551 := by
   decide
 
-end SieveAndTower
+end LayerPartitionAndTower
 
 section PositiveWittAlgebra
 
@@ -201,7 +201,7 @@ In the positive Witt Lie algebra `W_+ = ⊕_{r>=1} Q E_r`, the bracket is
 `θ(E_r) = [E_r, E_1] = (r - 1) E_{r+1}`.
 We verify skew-symmetry, the derivation identity, the Jacobi identity for all `a, b, c : Int`,
 and the universal polynomial factorization over `Z[k, λ]` governing the weight-(p+2)
-top-weight Witt pole residue.
+top-weight mod-p obstruction residue.
 -/
 
 /-- Structure constant `[E_a, E_b] = wittBracket a b * E_{a+b}` in `W_+`. -/
@@ -233,7 +233,7 @@ theorem witt_jacobi (a b c : Int) :
   -(k - 2) * (2 * k - 3) * (2 * k - 5) * (k - 1)
 
 /-- Cleared-denominator polynomial identity over `Z[k, λ]` backing the top-weight
-    Witt-pole residue proof:
+    mod-p obstruction proof:
       `(wittNum k - 5 * wittDen k) * λ^2 = (2 * k - 1) * (10 * k^3 - 65 * k^2 + 151 * k - 132) * λ^2`.
     Hence `wittNum k * λ^2 ≡ 5 * wittDen k * λ^2 (mod 2k - 1)` for every integer `k`.
     Combining this Lean polynomial certificate with the general-`(j, k)` rational reductions
@@ -348,10 +348,10 @@ theorem commutativity_degree_cCoeff (μ : Nat → Int) (r : Nat) (hr : 3 ≤ r)
   unfold cCoeff
   rw [hd, hdiag, hb, hc]
 
-/-- Filiform branch constancy `c_{2+d, 2} = λ` for all `1 <= d`:
+/-- `m_2` branch (`μ_3 = 0`) constancy `c_{2+d, 2} = λ` for all `1 <= d`:
     if `μ_b = 0` for all `3 <= b`, then for all `d : Nat`, `cDiag μ d b = 0` (`3 <= b`)
     and `cDiag μ d 2 = μ 2` (`1 <= d`). -/
-theorem filiform_cDiag_const (μ : Nat → Int) (hfil : ∀ b : Nat, 3 ≤ b → μ b = 0) :
+theorem m2Branch_cDiag_const (μ : Nat → Int) (hm2 : ∀ b : Nat, 3 ≤ b → μ b = 0) :
     ∀ d : Nat, (∀ b : Nat, 3 ≤ b → cDiag μ d b = 0) ∧ (1 ≤ d → cDiag μ d 2 = μ 2) := by
   intro d
   induction d using Nat.strongRecOn with
@@ -361,7 +361,7 @@ theorem filiform_cDiag_const (μ : Nat → Int) (hfil : ∀ b : Nat, 3 ≤ b →
       simp
     | 1 =>
       constructor
-      · intro b hb; simp [hfil b hb]
+      · intro b hb; simp [hm2 b hb]
       · intro _; simp
     | n + 2 =>
       have ih1 := ih (n + 1) (by omega)
@@ -374,17 +374,17 @@ theorem filiform_cDiag_const (μ : Nat → Int) (hfil : ∀ b : Nat, 3 ≤ b →
         rw [cDiag, ih1.2 (by omega), ih0.1 3 (by omega)]
         omega
 
-/-- Direct `cCoeff` constancy `c_{k, 2} = λ` for all `3 <= k` on the filiform branch:
+/-- Direct `cCoeff` constancy `c_{k, 2} = λ` for all `3 <= k` on the `m_2` branch (`μ_3 = 0`):
     if `μ_b = 0` for all `3 <= b`, then `cCoeff μ k 2 = μ 2` for every `3 <= k`. -/
-theorem filiform_cCoeff_const (μ : Nat → Int) (hfil : ∀ b : Nat, 3 ≤ b → μ b = 0)
+theorem m2Branch_cCoeff_const (μ : Nat → Int) (hm2 : ∀ b : Nat, 3 ≤ b → μ b = 0)
     (k : Nat) (hk : 3 ≤ k) :
     cCoeff μ k 2 = μ 2 :=
-  (filiform_cDiag_const μ hfil (k - 2)).2 (by omega)
+  (m2Branch_cDiag_const μ hm2 (k - 2)).2 (by omega)
 
-/-- Filiform branch induction step on `cCoeff` and `jacobi`:
+/-- `m_2` branch (`μ_3 = 0`) induction step on `cCoeff` and `jacobi`:
     for any `4 <= k`, if `μ_{k-1} = 0`, `cCoeff μ (k - 1) 2 = μ 2`, and `cCoeff μ k 2 = μ 2`,
     then `cCoeff μ (k + 2) (k - 1) = -μ k` and `Jac(k, k - 1, 2) = 2 * μ 2 * μ k`. -/
-theorem filiform_induction_step (μ : Nat → Int) (k : Nat) (hk : 4 ≤ k)
+theorem m2Branch_induction_step (μ : Nat → Int) (k : Nat) (hk : 4 ≤ k)
     (hkm1 : μ (k - 1) = 0) (hc1 : cCoeff μ (k - 1) 2 = μ 2) (hc2 : cCoeff μ k 2 = μ 2) :
     cCoeff μ (k + 2) (k - 1) = -μ k ∧ jacobi μ k (k - 1) 2 = 2 * μ 2 * μ k := by
   have hd1 : k - (k - 1) = 1 := by omega
@@ -620,9 +620,9 @@ end Order5Power7
 section Order7Power9
 
 /-!
-## 6. Order-`7^9` Sector Classification and Order-`2401` Stabilizer Criterion
+## 6. Order-`7^9` Family Classification and Order-`2401` Stabilizer Criterion
 
-Hall-Petrescu collection exponent sums at `p = 5` and `p = 7`, sector-by-sector
+Hall-Petrescu collection exponent sums at `p = 5` and `p = 7`, family-by-family
 Jacobi classification modulo `7` at order `7^7 -> 7^9`, and the linear congruence
 for tilted order-2401 stabilizers in `V = <x_8, x_9> ~= F_7^2`.
 -/
@@ -653,9 +653,9 @@ def mkMu7 (μ3 μ4 : Int) : Nat → Int
   | 4 => μ4
   | _ => 0
 
-/-- Predicate asserting that a sector `(μ_3, μ_4)` satisfies `Jac(4, 3, 2) ≡ 0 (mod 7)` with
+/-- Predicate asserting that a family `(μ_3, μ_4)` satisfies `Jac(4, 3, 2) ≡ 0 (mod 7)` with
     specified `c_{7,2}, c_{6,2}, c_{6,3}` and nonzero `k_0` congruence coefficient `lhs mod 7`. -/
-def validSurvivingSector7 (μ3 μ4 c72 c62 c63 lhs : Int) : Prop :=
+def validSurvivingFamily7 (μ3 μ4 c72 c62 c63 lhs : Int) : Prop :=
   let μ := mkMu7 μ3 μ4
   (jacobi μ 4 3 2) % 7 = 0 ∧
   (cCoeff μ 7 2) % 7 = c72 ∧
@@ -664,7 +664,7 @@ def validSurvivingSector7 (μ3 μ4 c72 c62 c63 lhs : Int) : Prop :=
   (cCoeff μ 6 2 - cCoeff μ 6 3 - μ3 * cCoeff μ 7 2) % 7 = lhs ∧
   lhs ≠ 0
 
-/-- Complete order-`7^9` five-sector classification modulo `7` for `λ = 1` and `μ_3 in {2..6}`:
+/-- Complete order-`7^9` five-family classification modulo `7` for `λ = 1` and `μ_3 in {2..6}`:
     (1) `μ_3 = 5` (Witt group `G(7,7)`): `Jac(4, 3, 2) = 7 * μ_4 - 75 ≡ 2 != 0 (mod 7)`;
     (2) `μ_3 = 6`: unique solution `μ_4 = 3 (mod 7)` forces `c_{7,2} ≡ 0 (mod 7)`;
     (3) `μ_3 in {4, 3, 2}`: unique `μ_4 in {1, 4, 3} (mod 7)` yield
@@ -673,9 +673,9 @@ def validSurvivingSector7 (μ3 μ4 c72 c62 c63 lhs : Int) : Prop :=
 theorem order_7_9_congruence_invertible :
     (∀ μ4 : Int, (jacobi (mkMu7 5 μ4) 4 3 2) % 7 = 2) ∧
     ((jacobi (mkMu7 6 3) 4 3 2) % 7 = 0 ∧ (cCoeff (mkMu7 6 3) 7 2) % 7 = 0) ∧
-    validSurvivingSector7 4 1 4 0 3 2 ∧
-    validSurvivingSector7 3 4 3 2 6 1 ∧
-    validSurvivingSector7 2 3 5 4 6 2 := by
+    validSurvivingFamily7 4 1 4 0 3 2 ∧
+    validSurvivingFamily7 3 4 3 2 6 1 ∧
+    validSurvivingFamily7 2 3 5 4 6 2 := by
   refine ⟨?_, ?_⟩
   · intro μ4
     have h : jacobi (mkMu7 5 μ4) 4 3 2 = 7 * μ4 - 75 := by
@@ -683,7 +683,7 @@ theorem order_7_9_congruence_invertible :
       grind (splits := 0)
     rw [h]
     omega
-  · unfold validSurvivingSector7; decide
+  · unfold validSurvivingFamily7; decide
 
 /-- Order-2401 proportionality identity at order `7^9`:
     in `V = <x_8, x_9> ~= F_7^2`, the 2x2 determinant between `(6, α_6 - k)` for
@@ -719,7 +719,7 @@ end ExtremeGroups
 #print axioms ExtremeGroups.block_orbit_size_sum
 #print axioms ExtremeGroups.transversal_geom_sum
 #print axioms ExtremeGroups.layer_deficit_term_nonneg_and_zero_iff
-#print axioms ExtremeGroups.concrete_sieve_counts
+#print axioms ExtremeGroups.concrete_layer_partition_counts
 #print axioms ExtremeGroups.witt_skew
 #print axioms ExtremeGroups.witt_derivation
 #print axioms ExtremeGroups.witt_jacobi
@@ -728,9 +728,9 @@ end ExtremeGroups
 #print axioms ExtremeGroups.commutativity_degree_triangular
 #print axioms ExtremeGroups.commutativity_degree_universal_diagonal
 #print axioms ExtremeGroups.commutativity_degree_cCoeff
-#print axioms ExtremeGroups.filiform_cDiag_const
-#print axioms ExtremeGroups.filiform_cCoeff_const
-#print axioms ExtremeGroups.filiform_induction_step
+#print axioms ExtremeGroups.m2Branch_cDiag_const
+#print axioms ExtremeGroups.m2Branch_cCoeff_const
+#print axioms ExtremeGroups.m2Branch_induction_step
 #print axioms ExtremeGroups.jacobi_4_3_2_identity
 #print axioms ExtremeGroups.weight_9_c72_factorization
 #print axioms ExtremeGroups.jacobi_5_4_2_elimination

@@ -69,7 +69,7 @@ MaxClassChildren := function(G, n)
   return Filtered(ValueGlobal("PqDescendants")(G : StepSize := 1), H -> NilpotencyClassOfGroup(H) = n);
 end;
 
-# Capable immediate descendants of maximal class (ANUPQ's CapableDescendants restricts p-class,
+# Capable immediate descendants of maximal class (ANUPQ's CapableDescendants restricts lower p-central class,
 # which captures all groups having a maximal-class immediate descendant).
 MaxClassCapableChildren := function(G, n)
   return Filtered(ValueGlobal("PqDescendants")(G : StepSize := 1, CapableDescendants),
@@ -130,7 +130,7 @@ VerifyExtremeTower := function(G, S, p)
 end;
 
 # Compute the disjoint-layer fixed-point sum from a valid normalizer-core tower.
-ExtremeLayerSieveF := function(G, tower)
+ExtremeLayerPartitionF := function(G, tower)
   local n;
   n := Length(tower.desc) - 1;
   return 1 + Sum([1..n-1],

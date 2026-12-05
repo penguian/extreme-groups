@@ -2,11 +2,11 @@
 # Branch/depth audit of extreme maximal-class p-groups in the coclass tree T(p) for p = 3, 5, 7.
 #
 # Conventions (Dietrich 2010, J. Group Theory 13, 851-871):
-#   S_n = mainline group of order p^n;
-#   B_n = descendants of S_n that are not descendants of S_{n+1};
+#   M_n = mainline group of order p^n (written S_n in Dietrich 2010);
+#   B_n = descendants of M_n that are not descendants of M_{n+1};
 #   depth of H of order p^m in B_n is m - n.
 # "Capable" here = has an immediate descendant of maximal class (class n for order p^n),
-# called mc-capable. This is a refinement of ANUPQ's CapableDescendants option (p-class based);
+# called mc-capable. This is a refinement of ANUPQ's CapableDescendants option (lower p-central class based);
 # see the comparison printed for p = 5.
 
 Read("lib/extreme_lib.g");
@@ -20,24 +20,24 @@ end;
 
 # Common start: mainline up to order p^4, then split at p^5 by abelian P_1.
 StartBranch4 := function(p)
-  local G3, S4, d5, cap5, S5, G5, cap4Count;
+  local G3, M4, d5, cap5, M5, G5, cap4Count;
   G3 := ExtraspecialGroup(p^3, p);
   cap4Count := Number(MaxClassChildren(G3, 3), IsMcCapable);
-  S4 := Filtered(MaxClassChildren(G3, 3), IsMcCapable)[1];
-  d5 := MaxClassChildren(S4, 4);
+  M4 := Filtered(MaxClassChildren(G3, 3), IsMcCapable)[1];
+  d5 := MaxClassChildren(M4, 4);
   cap5 := Filtered(d5, IsMcCapable);
-  S5 := Filtered(cap5, P1Abelian);
+  M5 := Filtered(cap5, P1Abelian);
   G5 := Filtered(cap5, H -> not P1Abelian(H));
   Print("p = ", p, ": order p^4 capable groups: ", cap4Count,
         "; order p^5 mc groups: ", Length(d5), ", capable: ", Length(cap5),
-        ", capable with abelian P_1 (mainline S_5): ", Length(S5),
+        ", capable with abelian P_1 (mainline M_5): ", Length(M5),
         ", capable with non-abelian P_1: ", Length(G5), "\n");
-  return rec(S4 := S4, S5 := S5[1], G5 := G5, d5 := d5, cap4Count := cap4Count, cap5 := cap5);
+  return rec(M4 := M4, M5 := M5[1], G5 := G5, d5 := d5, cap4Count := cap4Count, cap5 := cap5);
 end;
 
 RunBranchDepthAudit := function()
   local r, E5, d6, cap6, g6, d7, ext7, ext7NonAb, d7_kids, cap7, capDescG6, lvl, kids,
-        n, cand, cand_kids, cp_idx, cp, counts5, counts7, G75, G3, S4, d5, S5, b4, ext5;
+        n, cand, cand_kids, cp_idx, cp, counts5, counts7, G75, G3, M4, d5, M5, b4, ext5;
 
   Print("====================================================================\n");
   Print("BRANCH AND DEPTH AUDIT OF EXTREME MAXIMAL-CLASS GROUPS (p = 3, 5, 7)\n");
@@ -126,17 +126,17 @@ RunBranchDepthAudit := function()
   # ---------------- p = 3 ----------------
   Print("\n--- p = 3 (outside the p >= 5 argument; shown for completeness) ---\n");
   G3 := ExtraspecialGroup(27, 3);
-  S4 := Filtered(MaxClassChildren(G3, 3), IsMcCapable);
-  Print("3^4 capable groups: ", Length(S4), "\n");
-  d5 := MaxClassChildren(S4[1], 4);
-  S5 := Filtered(d5, H -> P1Abelian(H) and IsMcCapable(H));
+  M4 := Filtered(MaxClassChildren(G3, 3), IsMcCapable);
+  Print("3^4 capable groups: ", Length(M4), "\n");
+  d5 := MaxClassChildren(M4[1], 4);
+  M5 := Filtered(d5, H -> P1Abelian(H) and IsMcCapable(H));
   b4 := Filtered(d5, H -> not (P1Abelian(H) and IsMcCapable(H)));
   ext5 := Filtered(b4, H -> HasTiltedExtremeStabilizer(H, 3));
-  Print("3^5: ", Length(d5), " groups (", Length(S5), " mainline S_5, ",
+  Print("3^5: ", Length(d5), " groups (", Length(M5), " mainline M_5, ",
         Length(b4), " in branch B_4; ", Number(b4, IsMcCapable), " capable in B_4), ",
         Length(ext5), " extreme, of which capable: ", Number(ext5, IsMcCapable), "\n");
-  if Length(S4) <> 1 or Length(d5) <> 6 or Length(S5) <> 1 or Length(b4) <> 5
-     or Number(b4, IsMcCapable) <> 0 or Number(S5, H -> HasTiltedExtremeStabilizer(H, 3)) <> 0
+  if Length(M4) <> 1 or Length(d5) <> 6 or Length(M5) <> 1 or Length(b4) <> 5
+     or Number(b4, IsMcCapable) <> 0 or Number(M5, H -> HasTiltedExtremeStabilizer(H, 3)) <> 0
      or Length(ext5) <> 3 or Number(ext5, IsMcCapable) <> 0 then
     Error("Branch B_4 audit mismatch for p = 3!");
   fi;

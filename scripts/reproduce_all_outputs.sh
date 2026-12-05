@@ -89,7 +89,7 @@ gap -q --quitonbreak scripts/verify_extreme_7_9.g < /dev/null > "$OUTDIR/verify_
 BG_PIDS+=("$!")
 gap -q --quitonbreak scripts/check_capable_extreme_7_9.g < /dev/null > "$OUTDIR/check_capable_extreme_7_9.log" &
 BG_PIDS+=("$!")
-gap -q --quitonbreak scripts/verify_witt_pole_anupq.g < /dev/null > "$OUTDIR/verify_witt_pole_anupq.log" &
+gap -q --quitonbreak scripts/verify_mod_p_obstruction_anupq.g < /dev/null > "$OUTDIR/verify_mod_p_obstruction_anupq.log" &
 BG_PIDS+=("$!")
 
 # Wait for iso_classes.txt before running scripts that read it

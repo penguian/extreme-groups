@@ -4,7 +4,7 @@ verify_jacobi_witt_factorizations.py
 
 Symbolic verification using SymPy of the graded Lie-algebra derivation recurrences,
 weight-9/11/12 Vergne-Jacobi factorizations, degree-0 triangular recurrence,
-rescaled positive Witt structure constants, top-weight p-adic poles, and direct
+rescaled positive Witt structure constants, top-weight mod-p obstructions (p-adic poles), and direct
 modulo-p elimination cutoffs at orders p^(p+2) and p^(p+4).
 """
 
@@ -51,7 +51,7 @@ def witt_c(a: sp.Expr, b: sp.Expr, lam: sp.Expr) -> sp.Expr:
 
 
 def p_adic_valuation(q: sp.Rational, p: int) -> int:
-    """Return the p-adic valuation nu_p(q) of a non-zero rational number q."""
+    """Return the p-adic valuation v_p(q) of a non-zero rational number q."""
     q = sp.Rational(q)
     if q == 0:
         raise ValueError("Zero has infinite valuation")
@@ -117,7 +117,7 @@ def main() -> None:
     print(f"Weight 12: Jac(5,4,3) * J_1 * (2*lambda + mu_3)^3 = {sp.factor(vergne_lhs)}")
     print("PASS: Weight-12 Vergne-Jacobi factorization verified.\n")
 
-    print("=== 3. Positive Witt Branch and Top-Weight p-adic Pole ===")
+    print("=== 3. Positive Witt Branch and Top-Weight Mod-p Obstruction (p-adic Pole) ===")
     mu_witt = {k: sp.simplify(witt_c(k + 1, k, lam)) for k in range(2, 20)}
     assert mu_witt[2] == lam and mu_witt[3] == sp.Rational(1, 10) * lam
     for a in range(3, 16):
@@ -162,7 +162,7 @@ def main() -> None:
         assert (v_L, v_mu, v_R) == (1, -1, 0)
         print(
             f"  p={p:2d} (k={k_val:2d}, wt={p+2:2d}): "
-            f"nu_p(L_{{k,3}})={v_L}, nu_p(mu_k^Witt)={v_mu:+d}, nu_p(R_{{k,3}})={v_R} "
+            f"v_p(L_{{k,3}})={v_L}, v_p(mu_k^Witt)={v_mu:+d}, v_p(R_{{k,3}})={v_R} "
             f"[R_{{k,3}} mod {p} = {int(R_val.p * pow(int(R_val.q), -1, p)) % p}]"
         )
 
@@ -245,13 +245,13 @@ def main() -> None:
     ]
     assert len(sols_p7) == 0, f"Unexpected solution at p=7, m=11: {sols_p7}"
 
-    # (c) 11 <= p <= 47 (m = p+4): on the filiform branch (mu_3 = 0), Jac(k, k-1, 2) = 0 forces mu_4=...=mu_{(p+1)/2}=0,
+    # (c) 11 <= p <= 47 (m = p+4): on the m_2 branch (mu_3 = 0), Jac(k, k-1, 2) = 0 forces mu_4=...=mu_{(p+1)/2}=0,
     #     so c_{p+1,2} == lam == 1 != 0 mod p, contradicting c_{p+1,2} = 0; on the Witt branch, m=p+2 already fails.
     for p in primes_p2:
         k_max = (p + 1) // 2
-        mu_fil = {2: 1, **{j_val: 0 for j_val in range(3, k_max + 1)}}
-        c_pp1_2 = int(theta_rec(p + 1, 2, mu_fil)) % p
-        assert c_pp1_2 == 1, f"Failed filiform c_{{p+1,2}} at p={p}: {c_pp1_2}"
+        mu_m2 = {2: 1, **{j_val: 0 for j_val in range(3, k_max + 1)}}
+        c_pp1_2 = int(theta_rec(p + 1, 2, mu_m2)) % p
+        assert c_pp1_2 == 1, f"Failed m_2-branch c_{{p+1,2}} at p={p}: {c_pp1_2}"
     print(f"PASS: Direct F_p elimination at m=p+4 verified for all primes 5 <= p <= 47 ([5, 7] + {primes_p2}).")
     print("PASS: All symbolic identities and p-adic valuations verified.")
     if show_timings:

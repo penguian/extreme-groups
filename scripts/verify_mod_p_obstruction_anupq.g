@@ -1,6 +1,6 @@
-# verify_witt_pole_anupq.g
+# verify_mod_p_obstruction_anupq.g
 #
-# Direct ANUPQ verification of the top-weight p-adic Witt pole on the
+# Direct ANUPQ verification of the top-weight mod-p obstruction (p-adic pole) on the
 # Kovacs-Leedham-Green positive Witt groups G(p, p) for primes p in [5, 7, 11, 13],
 # together with verification that G(11, m) is extreme (f = (11^m + 1) / 12) for
 # all odd m in [3, 5, 7, 9, 11].
@@ -11,7 +11,7 @@ Read("lib/klg_lib.g");
 Read("lib/timings_lib.g");
 RequirePackage("anupq");
 
-RunVerifyWittPole := function()
+RunVerifyModPObstruction := function()
   local m, G, x, n, S0, N0, tower, tower_ok, f_val, target_f, p, Gp, d_next, d_cap;
 
   Print("====================================================================\n");
@@ -27,7 +27,7 @@ RunVerifyWittPole := function()
     tower := NormalizerCoreTower(G, S0);
     tower_ok := VerifyExtremeTower(G, S0, 11);
     # Disjoint-layer fixed-point sum from the tower; cross-check via UltraFastF for m <= 5.
-    f_val := ExtremeLayerSieveF(G, tower);
+    f_val := ExtremeLayerPartitionF(G, tower);
     if m <= 5 then
       tower_ok := tower_ok and (UltraFastF(G, S0) = f_val);
     fi;
@@ -70,5 +70,5 @@ RunVerifyWittPole := function()
   Print("====================================================================\n");
 end;
 
-RunVerifyWittPole();
+RunVerifyModPObstruction();
 QUIT;
